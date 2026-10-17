@@ -245,4 +245,31 @@
   }
 }
 
+/* RTL overrides for Equipment Showcase, Availability Checker & Modal */
+[dir="rtl"] .card-media-badge {
+  right: auto;
+  left: 12px;
+}
+
+[dir="rtl"] .card-media-tag {
+  left: auto;
+  right: 14px;
+}
+
+[dir="rtl"] .schedule-card {
+  text-align: right;
+}
+
+[dir="rtl"] .availability-title,
+[dir="rtl"] .availability-status-title,
+[dir="rtl"] .res-modal-header h3,
+[dir="rtl"] .res-pkg-title {
+  text-align: right;
+}
+
+[dir="rtl"] .res-summary-line {
+  direction: rtl;
+}
+
+
 

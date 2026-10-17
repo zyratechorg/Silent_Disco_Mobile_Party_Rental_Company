@@ -95,6 +95,100 @@
           <p class="section-subtitle">Choose the perfect tier for your party. All sets arrive 2 days in advance with full charging docks and cables.</p>
         </div>
 
+        <!-- ==========================================================================
+             INTERACTIVE EVENT-DATE AVAILABILITY CHECKER (Requirement 3)
+             ========================================================================== -->
+        <div class="availability-checker-card">
+          <div class="availability-card-header">
+            <div>
+              <h3 class="availability-title"><i data-lucide="calendar-check" style="color: var(--primary);"></i> Check Live Event Date Availability</h3>
+              <p class="availability-subtitle">Verify fleet availability for your weekend and view guaranteed delivery timelines.</p>
+            </div>
+            <div class="availability-badge-live">
+              <span class="pulse-dot"></span> Real-Time Fleet Status: Available
+            </div>
+          </div>
+
+          <form id="availabilityCheckForm" class="availability-form-grid">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label" for="availEventDate">Target Event Date *</label>
+              <input type="date" id="availEventDate" class="form-input" required>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label" for="availGuestCount">Estimated Guest Count</label>
+              <select id="availGuestCount" class="form-select">
+                <option value="25-50">25 – 50 Headsets (Intimate)</option>
+                <option value="75-150" selected>75 – 150 Headsets (Party Monster)</option>
+                <option value="150-300">150 – 300 Headsets (Wedding Rave)</option>
+                <option value="300-1000">300 – 1,000+ Headsets (Festival Titan)</option>
+              </select>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label" for="availLocation">City or Zip Code *</label>
+              <input type="text" id="availLocation" class="form-input" placeholder="e.g. Los Angeles, CA or 90210" value="Los Angeles, CA" required>
+            </div>
+
+            <button type="submit" id="btnCheckAvailability" class="btn btn-primary" style="height: 48px;">
+              <i data-lucide="search"></i> Check Availability
+            </button>
+          </form>
+
+          <!-- Dynamic Results Panel -->
+          <div id="availabilityResults" class="availability-results-panel">
+            <div class="availability-results-head">
+              <div class="availability-status-title">
+                <i data-lucide="check-circle-2"></i>
+                <span id="availStatusText">Date Verified: Equipment Fleet Available!</span>
+              </div>
+              <span id="availDemandBadge" class="section-tag" style="margin-bottom: 0; background: rgba(16, 185, 129, 0.15); color: var(--success); border-color: rgba(16, 185, 129, 0.3);">
+                <i data-lucide="sparkles"></i> 100% Curfew-Free Guarantee
+              </span>
+            </div>
+
+            <!-- Delivery Logistics Timeline -->
+            <div class="delivery-schedule-grid">
+              <div class="schedule-card">
+                <div class="schedule-icon-wrap"><i data-lucide="truck"></i></div>
+                <div>
+                  <div class="schedule-label">1. Guaranteed Doorstep Arrival</div>
+                  <div class="schedule-date" id="schedDeliveryDate">Thursday (2 Days Prior)</div>
+                  <div class="schedule-note">Pre-charged, sanitized & tested</div>
+                </div>
+              </div>
+
+              <div class="schedule-card active-event">
+                <div class="schedule-icon-wrap"><i data-lucide="flame"></i></div>
+                <div>
+                  <div class="schedule-label">2. Your Event Night</div>
+                  <div class="schedule-date" id="schedEventDate">Saturday Night</div>
+                  <div class="schedule-note">Rave all night with zero noise limits</div>
+                </div>
+              </div>
+
+              <div class="schedule-card return-step">
+                <div class="schedule-icon-wrap"><i data-lucide="package"></i></div>
+                <div>
+                  <div class="schedule-label">3. Prepaid Return Drop-off</div>
+                  <div class="schedule-date" id="schedReturnDate">Monday Morning</div>
+                  <div class="schedule-note">Pre-printed FedEx label included</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="availability-action-bar">
+              <div>
+                <span style="font-size: 0.88rem; color: var(--text-muted);">Recommended Setup:</span>
+                <strong id="availRecPackage" style="color: var(--primary); margin-inline-start: 6px;">Party Monster (100 Headsets)</strong>
+              </div>
+              <button type="button" id="btnAvailReserveDirect" class="btn btn-primary">
+                <i data-lucide="calendar-check"></i> Instant Reserve for This Date
+              </button>
+            </div>
+          </div>
+        </div>
+
         <div class="card-grid-4">
           <!-- Tier 1: Intimate -->
           <div class="package-card">
@@ -108,7 +202,9 @@
               <li class="package-feature-item"><i data-lucide="check"></i> Multi-Charging Cables</li>
               <li class="package-feature-item"><i data-lucide="check"></i> Free Return Shipping Label</li>
             </ul>
-            <a href="contact.html?pkg=intimate" class="btn btn-secondary" style="width: 100%;">Book Intimate</a>
+            <button type="button" class="btn btn-secondary book-package-btn" data-package="intimate" data-package-name="Intimate Party" data-package-price="249" data-package-headsets="25–50 Headsets" style="width: 100%;">
+              <i data-lucide="calendar-check"></i> Reserve Intimate
+            </button>
           </div>
 
           <!-- Tier 2: Party Monster (Featured) -->
@@ -124,7 +220,9 @@
               <li class="package-feature-item"><i data-lucide="check"></i> DJ Audio Mixer Adapter Kit</li>
               <li class="package-feature-item"><i data-lucide="check"></i> 24/7 Live Phone Tech Support</li>
             </ul>
-            <a href="contact.html?pkg=monster" class="btn btn-primary" style="width: 100%;">Book Party Monster</a>
+            <button type="button" class="btn btn-primary book-package-btn" data-package="monster" data-package-name="Party Monster" data-package-price="499" data-package-headsets="100 Headsets" style="width: 100%;">
+              <i data-lucide="calendar-check"></i> Reserve Party Monster
+            </button>
           </div>
 
           <!-- Tier 3: Silent Wedding Magic -->
@@ -139,7 +237,9 @@
               <li class="package-feature-item"><i data-lucide="check"></i> Venue Coordination Guide</li>
               <li class="package-feature-item"><i data-lucide="check"></i> Priority Weekend Delivery</li>
             </ul>
-            <a href="contact.html?pkg=wedding" class="btn btn-secondary" style="width: 100%;">Book Wedding</a>
+            <button type="button" class="btn btn-secondary book-package-btn" data-package="wedding" data-package-name="Wedding Silent Rave" data-package-price="649" data-package-headsets="150 Headsets" style="width: 100%;">
+              <i data-lucide="calendar-check"></i> Reserve Wedding
+            </button>
           </div>
 
           <!-- Tier 4: Festival Titan -->
@@ -154,7 +254,9 @@
               <li class="package-feature-item"><i data-lucide="check"></i> Dedicated Audio Engineer Option</li>
               <li class="package-feature-item"><i data-lucide="check"></i> Custom LED Sync Programming</li>
             </ul>
-            <a href="contact.html?pkg=festival" class="btn btn-secondary" style="width: 100%;">Book Festival</a>
+            <button type="button" class="btn btn-secondary book-package-btn" data-package="festival" data-package-name="Festival Titan" data-package-price="1199" data-package-headsets="300–1,000+ Headsets" style="width: 100%;">
+              <i data-lucide="calendar-check"></i> Reserve Festival
+            </button>
           </div>
         </div>
       </div>
@@ -221,7 +323,7 @@
               <span class="calc-price-label">Estimated Weekend Total:</span>
               <div id="estimatedPriceDisplay" class="calc-price-amount">$487</div>
             </div>
-            <a href="contact.html" class="btn btn-primary btn-lg calc-reserve-btn"><i data-lucide="check-circle"></i> Reserve This Setup</a>
+            <button type="button" id="btnReserveCustomCalculator" class="btn btn-primary btn-lg calc-reserve-btn"><i data-lucide="check-circle"></i> Reserve This Setup</button>
           </div>
         </div>
       </div>
@@ -281,6 +383,263 @@
         </div>
       </div>
     </section>
+
+    <!-- ==========================================================================
+         INTERACTIVE RESERVATION PROCESS MODAL (Requirement 3)
+         ========================================================================== -->
+    <div id="packageReservationModal" class="res-modal-overlay">
+      <div class="res-modal-box">
+        <div class="res-modal-header">
+          <div>
+            <h3 style="font-size: 1.4rem; margin-bottom: 2px;"><i data-lucide="calendar-check" style="color: var(--primary);"></i> Reserve Equipment</h3>
+            <span style="font-size: 0.85rem; color: var(--text-muted);">Zero-risk date hold • Guaranteed doorstep delivery</span>
+          </div>
+          <button id="closeResModalBtn" class="res-modal-close" aria-label="Close Reservation">&times;</button>
+        </div>
+
+        <!-- Stepper Indicator -->
+        <div class="res-stepper">
+          <div class="res-stepper-line"></div>
+          <div class="res-step active" id="stepIndicator1">
+            <div class="res-step-number">1</div>
+            <span>Package & Extras</span>
+          </div>
+          <div class="res-step" id="stepIndicator2">
+            <div class="res-step-number">2</div>
+            <span>Date & Location</span>
+          </div>
+          <div class="res-step" id="stepIndicator3">
+            <div class="res-step-number">3</div>
+            <span>Host & Confirm</span>
+          </div>
+        </div>
+
+        <form id="reservationProcessForm">
+          <!-- STEP 1: Package & Equipment Options -->
+          <div class="res-step-pane active" id="resStepPane1">
+            <div class="res-pkg-banner">
+              <div>
+                <div class="res-pkg-title" id="modalResPkgTitle">Party Monster Package</div>
+                <span id="modalResPkgHeadsets" style="color: var(--text-muted); font-size: 0.88rem;">100x 3-Channel LED Headsets Included</span>
+              </div>
+              <div class="res-pkg-price" id="modalResBasePrice">$499</div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" style="font-size: 0.95rem;">Select Your Package Tier:</label>
+              <select id="modalPkgSelect" class="form-select">
+                <option value="intimate" data-price="249" data-headsets="25–50 Headsets">Intimate Party ($249 - 25-50 Headsets)</option>
+                <option value="monster" data-price="499" data-headsets="100 Headsets" selected>Party Monster ($499 - 100 Headsets)</option>
+                <option value="wedding" data-price="649" data-headsets="150 Headsets">Wedding Silent Rave ($649 - 150 Headsets)</option>
+                <option value="festival" data-price="1199" data-headsets="300-1000 Headsets">Festival Titan ($1,199 - 300+ Headsets)</option>
+                <option value="custom" data-price="487" data-headsets="Custom Calculated">Custom Calculator Build</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="form-label" style="font-size: 0.95rem; margin-bottom: 6px;">Recommended Party Add-ons:</label>
+              <div class="res-addons-list">
+                <label class="res-addon-item">
+                  <div class="res-addon-info">
+                    <input type="checkbox" class="res-addon-check" data-price="75">
+                    <div>
+                      <strong>UV Glow Blacklight Bar</strong>
+                      <div style="font-size: 0.8rem; color: var(--text-muted);">Makes glowing headsets and clothes pop under ultraviolet</div>
+                    </div>
+                  </div>
+                  <span class="res-addon-price">+$75</span>
+                </label>
+
+                <label class="res-addon-item">
+                  <div class="res-addon-info">
+                    <input type="checkbox" class="res-addon-check" data-price="95">
+                    <div>
+                      <strong>4-in-1 Laser Strobe Lighting Rig</strong>
+                      <div style="font-size: 0.8rem; color: var(--text-muted);">Sound-activated RGB moving beams & strobes</div>
+                    </div>
+                  </div>
+                  <span class="res-addon-price">+$95</span>
+                </label>
+
+                <label class="res-addon-item">
+                  <div class="res-addon-info">
+                    <input type="checkbox" class="res-addon-check" data-price="45">
+                    <div>
+                      <strong>Wireless MC Microphone</strong>
+                      <div style="font-size: 0.8rem; color: var(--text-muted);">Broadcast toasts or DJ shouts to all 3 channels</div>
+                    </div>
+                  </div>
+                  <span class="res-addon-price">+$45</span>
+                </label>
+
+                <label class="res-addon-item">
+                  <div class="res-addon-info">
+                    <input type="checkbox" class="res-addon-check" data-price="60">
+                    <div>
+                      <strong>Party Haze & Fog Machine</strong>
+                      <div style="font-size: 0.8rem; color: var(--text-muted);">Water-based atmospheric haze that makes lighting visible</div>
+                    </div>
+                  </div>
+                  <span class="res-addon-price">+$60</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="res-modal-actions">
+              <button type="button" class="btn btn-secondary" id="btnCancelRes">Cancel</button>
+              <button type="button" class="btn btn-primary" id="btnGoToStep2">
+                Continue to Date & Logistics <i data-lucide="arrow-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 2: Event Date & Delivery Logistics -->
+          <div class="res-step-pane" id="resStepPane2">
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label" for="resModalDate">Event Date *</label>
+                <input type="date" id="resModalDate" class="form-input" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="resVenueType">Venue Setting *</label>
+                <select id="resVenueType" class="form-select" required>
+                  <option value="backyard">Backyard / Private Residence</option>
+                  <option value="rooftop">Rooftop / Highrise</option>
+                  <option value="wedding">Wedding Venue / Hall</option>
+                  <option value="outdoor">Outdoor Park / Festival Stage</option>
+                  <option value="corporate">Hotel / Conference Ballroom</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="resStreetAddress">Delivery Street Address *</label>
+              <input type="text" id="resStreetAddress" class="form-input" placeholder="123 Celebration Way" value="842 Grand Avenue" required>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label" for="resCity">City, State *</label>
+                <input type="text" id="resCity" class="form-input" placeholder="Los Angeles, CA" value="Los Angeles, CA" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="resZip">Zip / Postal Code *</label>
+                <input type="text" id="resZip" class="form-input" placeholder="90015" value="90015" required>
+              </div>
+            </div>
+
+            <!-- Auto-Calculated Delivery Timeline -->
+            <div class="schedule-card" style="margin-top: 14px;">
+              <div class="schedule-icon-wrap"><i data-lucide="clock"></i></div>
+              <div>
+                <div class="schedule-label">Delivery Timetable Guarantee</div>
+                <div class="schedule-note" id="resModalTimelineText">
+                  Equipment arrives at your door 2 business days prior to event. Return drop-off with prepaid FedEx label on the following Monday.
+                </div>
+              </div>
+            </div>
+
+            <div class="res-modal-actions">
+              <button type="button" class="btn btn-secondary" id="btnBackToStep1">
+                <i data-lucide="arrow-left"></i> Back
+              </button>
+              <button type="button" class="btn btn-primary" id="btnGoToStep3">
+                Continue to Host Info <i data-lucide="arrow-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 3: Host Info & Confirmation -->
+          <div class="res-step-pane" id="resStepPane3">
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label" for="resHostName">Host Full Name *</label>
+                <input type="text" id="resHostName" class="form-input" placeholder="Alex Morgan" value="Alex Morgan" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="resHostPhone">Mobile Phone (For Delivery Alerts) *</label>
+                <input type="tel" id="resHostPhone" class="form-input" placeholder="(555) 234-5678" value="(555) 234-5678" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="resHostEmail">Email Address (For Confirmation & Tracking) *</label>
+              <input type="email" id="resHostEmail" class="form-input" placeholder="alex@partyevents.com" value="alex@partyevents.com" required>
+            </div>
+
+            <!-- Itemized Order Summary -->
+            <div class="res-order-summary">
+              <div class="res-summary-line">
+                <span id="sumPkgName">Party Monster Package (100 Headsets)</span>
+                <span id="sumPkgCost">$499.00</span>
+              </div>
+              <div class="res-summary-line" id="sumAddonsLine" style="display: none;">
+                <span>Selected Extras & Add-ons</span>
+                <span id="sumAddonsCost">$0.00</span>
+              </div>
+              <div class="res-summary-line">
+                <span>Insured 2-Way Doorstep Delivery & Return</span>
+                <span style="color: var(--success); font-weight: var(--weight-bold-inline);">FREE ($0.00)</span>
+              </div>
+              <div class="res-summary-line">
+                <span>Sanitization & UV-C Sterilization</span>
+                <span style="color: var(--success); font-weight: var(--weight-bold-inline);">INCLUDED</span>
+              </div>
+              <div class="res-summary-line total-line">
+                <span>Total Estimated Price:</span>
+                <span id="sumTotalCost" style="color: var(--primary); font-size: 1.4rem;">$499.00</span>
+              </div>
+            </div>
+
+            <div style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+              <i data-lucide="shield-check" style="color: var(--success); flex-shrink: 0;"></i>
+              <span>$0 Due Today Date Hold. No cancellation fees up to 14 days before delivery.</span>
+            </div>
+
+            <div class="res-modal-actions">
+              <button type="button" class="btn btn-secondary" id="btnBackToStep2">
+                <i data-lucide="arrow-left"></i> Back
+              </button>
+              <button type="submit" class="btn btn-primary" id="btnSubmitReservation">
+                <i data-lucide="check-circle"></i> Confirm & Reserve Equipment
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- SUCCESS CONFIRMATION STATE -->
+        <div class="res-step-pane" id="resStepPaneSuccess">
+          <div class="res-success-view">
+            <div class="res-success-icon"><i data-lucide="check" style="width: 36px; height: 36px;"></i></div>
+            <h3 style="font-size: 1.6rem; margin-bottom: 6px;">Reservation Confirmed! 🎉</h3>
+            <p style="color: var(--text-muted); max-width: 480px; margin-inline: auto;">
+              Your event date and silent disco headsets are officially reserved. We have sent full logistics and courier tracking details to your email.
+            </p>
+
+            <div class="res-ref-badge" id="confirmedRefBadge">
+              Reservation Ref: #NV-84920
+            </div>
+
+            <div class="schedule-card" style="max-width: 480px; margin: 16px auto; text-align: left;">
+              <div class="schedule-icon-wrap"><i data-lucide="calendar"></i></div>
+              <div>
+                <div class="schedule-label">Reserved Event Details</div>
+                <div class="schedule-date" id="confirmedSummaryDate">Event: Saturday Night</div>
+                <div class="schedule-note" id="confirmedSummaryPackage">Package: Party Monster (100 Headsets)</div>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 12px; justify-content: center; margin-top: 24px; flex-wrap: wrap;">
+              <a href="dashboard.html" class="btn btn-primary"><i data-lucide="layout-dashboard"></i> View in Dashboard</a>
+              <button type="button" class="btn btn-secondary" id="btnCloseSuccessModal">Done</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </main>
 
   <!-- ==========================================================================

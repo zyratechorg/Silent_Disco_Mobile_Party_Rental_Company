@@ -146,4 +146,29 @@ document.addEventListener('DOMContentLoaded', () => {
     setInterval(updateCountdown, 1000);
     updateCountdown();
   }
+
+  // Load any newly created reservation from Packages booking journey
+  try {
+    const savedRes = localStorage.getItem('silentbeats_active_reservation');
+    if (savedRes) {
+      const parsed = JSON.parse(savedRes);
+      const tableBody = document.querySelector('#reservationsTable tbody');
+      if (tableBody && !document.getElementById(`row-${parsed.ref.replace('#', '')}`)) {
+        const row = document.createElement('tr');
+        row.id = `row-${parsed.ref.replace('#', '')}`;
+        row.innerHTML = `
+          <td class="col-ref"><strong>${parsed.ref}</strong></td>
+          <td class="col-date">${parsed.date}</td>
+          <td class="col-details">${parsed.package}</td>
+          <td class="col-status"><span class="status-badge status-confirmed"><i data-lucide="check-circle"></i> ${parsed.status}</span></td>
+          <td class="col-total"><strong>${parsed.total}</strong></td>
+          <td class="col-action"><button class="btn btn-outline btn-sm" onclick="alert('Downloading invoice for ${parsed.ref}...')">Invoice</button></td>
+        `;
+        tableBody.prepend(row);
+        if (window.lucide) window.lucide.createIcons();
+      }
+    }
+  } catch (err) {
+    console.error('Failed to load active reservation:', err);
+  }
 });
